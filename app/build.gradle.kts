@@ -92,6 +92,9 @@ configure<ApplicationExtension> {
         packaging.jniLibs.keepDebugSymbols.addAll(
             listOf("libwg-go.so", "libwg-quick.so", "libwg.so"),
         )
+        // Extract native libs so the Aether core (libaether.so, an executable) exists
+        // as a file in nativeLibraryDir and can run as a subprocess (WARP mode).
+        packaging.jniLibs.useLegacyPackaging = true
 
         release {
             isDebuggable = false

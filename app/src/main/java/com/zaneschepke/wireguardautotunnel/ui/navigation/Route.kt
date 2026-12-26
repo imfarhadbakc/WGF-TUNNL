@@ -106,6 +106,13 @@ sealed class Route : NavKey {
 
     @Keep
     @Serializable
+    data object Warp : Route(), SecureRoute {
+        override val requiresProtection: Boolean
+            get() = true
+    }
+
+    @Keep
+    @Serializable
     data object AndroidIntegrations : Route(), SecureRoute {
         override val requiresProtection: Boolean
             get() = true
@@ -245,7 +252,8 @@ enum class Tab(
                 Route.TunnelRecovery,
                 Route.MonitoringAndRecovery,
                 Route.Logs,
-                Route.Windscribe -> SETTINGS
+                Route.Windscribe,
+                Route.Warp -> SETTINGS
                 is Route.Support,
                 Route.License,
                 Route.Donate,

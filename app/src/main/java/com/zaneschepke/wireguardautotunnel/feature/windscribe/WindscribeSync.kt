@@ -1,5 +1,6 @@
 package com.zaneschepke.wireguardautotunnel.feature.windscribe
 
+import com.wgtunnel.parser.AmneziaPresets
 import com.wgtunnel.parser.crypto.Key
 import com.zaneschepke.wireguardautotunnel.domain.model.TunnelConfig
 import com.zaneschepke.wireguardautotunnel.domain.repository.TunnelRepository
@@ -105,9 +106,16 @@ class WindscribeSync(
             // AmneziaWG compatibility preset: junk packets are client-side
             // only; S1-S4/H1-H4 must stay at standard WireGuard values or
             // Windscribe's servers will silently drop the handshake.
-            appendLine("Jc = 6")
-            appendLine("Jmin = 10")
-            appendLine("Jmax = 50")
+            appendLine("Jc = 10")
+            appendLine("Jmin = 40")
+            appendLine("Jmax = 90")
+            // Signature packets that make the flow start like QUIC; client-side
+            // only, safe against standard WireGuard servers, and the part that
+            // matters most where plain WireGuard handshakes are DPI-dropped.
+            appendLine("I1 = ${AmneziaPresets.Mimic.QUIC.i1}")
+            AmneziaPresets.Mimic.QUIC.i2?.takeIf { it.isNotBlank() }?.let {
+                appendLine("I2 = $it")
+            }
             appendLine("S1 = 0")
             appendLine("S2 = 0")
             appendLine("S3 = 0")
@@ -157,6 +165,27 @@ internal fun mergePreservingUserEdits(existing: String, fresh: String): String {
             seen.add(section.lowercase() + ":" + key)
         } else {
             out.add(line)
+        }
+    }
+    // Preset upgrade: tunnels created before the QUIC-mimic preset have no
+    // I1; add the fresh I1/I2 lines right after the Interface header.
+    val existingKeys = parseConfigValues(existing).keys.map { it.second }.toSet()
+    if ("I1" !in existingKeys) {
+        val freshI1 = freshValues["interface" to "I1"]
+        val freshI2 = freshValues["interface" to "I2"]
+        if (freshI1 != null) {
+            val upgraded = mutableListOf<String>()
+            var inserted = false
+            for (line in out) {
+                upgraded.add(line)
+                if (!inserted && line.trim().equals("[Interface]", true)) {
+                    upgraded.add("I1 = $freshI1")
+                    if (freshI2 != null && "I2" !in existingKeys) upgraded.add("I2 = $freshI2")
+                    inserted = true
+                }
+            }
+            out.clear()
+            out.addAll(upgraded)
         }
     }
     // If the existing config was missing base fields entirely, the

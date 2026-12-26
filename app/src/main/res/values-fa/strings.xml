@@ -291,4 +291,6 @@
     <string name="notification_connection_auto">تونل خودرو </string>
     <string name="windscribe_account">حساب Windscribe</string>
     <string name="windscribe_account_desc">ورود و ساخت خودکار تونل‌های وایرگارد</string>
+    <string name="warp_mode">حالت WARP</string>
+    <string name="warp_mode_desc">WARP کلادفلر با تونل کمکی Windscribe</string>
 </resources>

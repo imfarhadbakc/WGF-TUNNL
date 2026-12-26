@@ -134,6 +134,7 @@ import com.zaneschepke.wireguardautotunnel.ui.screens.pin.PinLockScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.settings.SettingsScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.settings.advanced.AdvancedScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.settings.amnezia.GlobalAmneziaScreen
+import com.zaneschepke.wireguardautotunnel.ui.screens.settings.warp.WarpScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.settings.windscribe.WindscribeScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.settings.appearance.AppearanceScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.settings.appearance.details.TunnelDetailsScreen
@@ -850,6 +851,7 @@ class MainActivity : AppCompatActivity() {
                                                     entry<Route.Windscribe> {
                                                         WindscribeScreen()
                                                     }
+                                                    entry<Route.Warp> { WarpScreen() }
                                                     entry<Route.AndroidIntegrations> {
                                                         AndroidIntegrationsScreen()
                                                     }

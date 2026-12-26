@@ -534,9 +534,17 @@ internal fun deriveAddressV6(cidr: String, publicKeyBytes: ByteArray): String? {
     val hash = MessageDigest.getInstance("SHA-256").digest(publicKeyBytes)
     val out = ByteArray(16)
     for (bit in 0 until 128) {
-        val source = if (bit < prefix) networkBytes else hash
-        val byte = source[bit / 8].toInt()
-        if ((byte shr (7 - bit % 8)) and 1 == 1) {
+        // Official WireguardUtil: host bits come from the hash starting at
+        // bit 0 of the hash, i.e. hash bit (bit - prefix), not hash bit `bit`.
+        val set =
+            if (bit < prefix) {
+                (networkBytes[bit / 8].toInt() shr (7 - bit % 8)) and 1 == 1
+            } else {
+                val hashBit = bit - prefix
+                hashBit < 256 &&
+                    (hash[hashBit / 8].toInt() shr (7 - hashBit % 8)) and 1 == 1
+            }
+        if (set) {
             out[bit / 8] = (out[bit / 8].toInt() or (1 shl (7 - bit % 8))).toByte()
         }
     }

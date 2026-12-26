@@ -957,4 +957,6 @@
     <string name="choose_accent_color">Choose accent color</string>
     <string name="windscribe_account">Windscribe account</string>
     <string name="windscribe_account_desc">Log in and auto-create WireGuard tunnels</string>
+    <string name="warp_mode">WARP mode</string>
+    <string name="warp_mode_desc">Cloudflare WARP via a Windscribe handshake helper</string>
 </resources>

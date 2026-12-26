@@ -246,6 +246,12 @@ fun SettingsScreen(
                 onClick = { navController.push(Route.Windscribe) },
             )
             SurfaceRow(
+                leading = { Icon(Icons.Outlined.Cloud, contentDescription = null) },
+                title = stringResource(R.string.warp_mode),
+                description = { DescriptionText(stringResource(R.string.warp_mode_desc)) },
+                onClick = { navController.push(Route.Warp) },
+            )
+            SurfaceRow(
                 leading = {
                     Icon(ImageVector.vectorResource(R.drawable.sdk), contentDescription = null)
                 },
