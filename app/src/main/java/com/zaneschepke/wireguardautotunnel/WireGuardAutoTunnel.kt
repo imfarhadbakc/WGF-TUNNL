@@ -130,14 +130,9 @@ class WireGuardAutoTunnel : Application(), KoinComponent, Configuration.Provider
         get<TunnelOriginHolder>().bind(applicationScope, tunnelCoordinator.actions)
         get<AppProvider>().bind(applicationScope)
 
-        // WorkManager keeps its database in credential encrypted storage, which is locked until the
-        // first unlock after boot.
-        if (
-            BuildConfig.FLAVOR == Constants.STANDALONE_FLAVOR &&
-                UserManagerCompat.isUserUnlocked(this)
-        ) {
-            UpdateCheckWorker.start(this)
-        }
+        // WGF Tunnel fork: upstream WG Tunnel update check disabled. It pointed at the
+        // wgtunnel/android GitHub releases and would offer an upstream APK (different
+        // applicationId/signature). Re-enable once this fork has its own release repo.
 
         applicationScope.launch(ioDispatcher) {
             boostrapCoordinator.bootstrap(this@WireGuardAutoTunnel)

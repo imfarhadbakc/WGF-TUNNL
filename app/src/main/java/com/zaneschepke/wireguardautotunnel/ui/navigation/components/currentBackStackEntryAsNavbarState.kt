@@ -72,6 +72,7 @@ import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.TunnelSettings
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.Tunnels
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.WifiDetectionMethod
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.WifiPreferences
+import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.Windscribe
 import com.zaneschepke.wireguardautotunnel.ui.sideeffect.LocalSideEffect
 import com.zaneschepke.wireguardautotunnel.ui.state.GlobalAppUiState
 import com.zaneschepke.wireguardautotunnel.ui.state.NavbarState
@@ -279,6 +280,13 @@ fun currentRouteAsNavbarState(
                                 Icon(Icons.Rounded.Save, stringResource(R.string.save))
                             }
                         },
+                    )
+                }
+                Windscribe -> {
+                    NavbarState(
+                        topLeading = { TvBackButton { navController.pop() } },
+                        showBottomItems = true,
+                        topTitle = resources.getString(R.string.windscribe_account),
                     )
                 }
                 is SplitTunnel,

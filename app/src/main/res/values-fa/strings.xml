@@ -289,4 +289,6 @@
     <string name="live_updates_desc">پیشرفت و وضعیت اتصال تونل فعال را در نوار وضعیت و صفحه قفل نمایش می‌دهد. فقط زمانی اعمال می‌شود که یک تونل در حال اجرا باشد</string>
     <string name="notification_connection_manual">اتصال دستی</string>
     <string name="notification_connection_auto">تونل خودرو </string>
+    <string name="windscribe_account">حساب Windscribe</string>
+    <string name="windscribe_account_desc">ورود و ساخت خودکار تونل‌های وایرگارد</string>
 </resources>

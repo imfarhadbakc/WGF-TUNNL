@@ -32,7 +32,11 @@ import com.zaneschepke.wireguardautotunnel.viewmodel.SharedAppViewModel
 import com.zaneschepke.wireguardautotunnel.viewmodel.SplitTunnelViewModel
 import com.zaneschepke.wireguardautotunnel.viewmodel.SupportViewModel
 import com.zaneschepke.wireguardautotunnel.viewmodel.TunnelPickerViewModel
+import com.zaneschepke.wireguardautotunnel.feature.windscribe.WindscribeApi
+import com.zaneschepke.wireguardautotunnel.feature.windscribe.WindscribeStore
+import com.zaneschepke.wireguardautotunnel.feature.windscribe.WindscribeSync
 import com.zaneschepke.wireguardautotunnel.viewmodel.TunnelViewModel
+import com.zaneschepke.wireguardautotunnel.viewmodel.WindscribeViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -90,6 +94,10 @@ val appModule = module {
     viewModelOf(::LoggerViewModel)
     viewModelOf(::MonitoringViewModel)
     viewModelOf(::ProxySettingsViewModel)
+    single { WindscribeApi() }
+    single { WindscribeStore(androidContext()) }
+    single { WindscribeSync(get(), get(), get()) }
+    viewModelOf(::WindscribeViewModel)
     viewModelOf(::SettingsViewModel)
     viewModelOf(::SharedAppViewModel)
     viewModel { [id: Int] -> SplitTunnelViewModel(get(), get(), get(), get(), get(), id) }

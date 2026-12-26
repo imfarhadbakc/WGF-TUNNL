@@ -13,6 +13,7 @@ import androidx.compose.material.icons.automirrored.outlined.ViewQuilt
 import androidx.compose.material.icons.outlined.Android
 import androidx.compose.material.icons.outlined.Dns
 import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material.icons.outlined.Cloud
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.MonitorHeart
 import androidx.compose.material.icons.outlined.Security
@@ -237,6 +238,12 @@ fun SettingsScreen(
             GroupLabel(
                 stringResource(R.string.tunnel).capitalize(locale),
                 modifier = Modifier.padding(horizontal = 16.dp),
+            )
+            SurfaceRow(
+                leading = { Icon(Icons.Outlined.Cloud, contentDescription = null) },
+                title = stringResource(R.string.windscribe_account),
+                description = { DescriptionText(stringResource(R.string.windscribe_account_desc)) },
+                onClick = { navController.push(Route.Windscribe) },
             )
             SurfaceRow(
                 leading = {

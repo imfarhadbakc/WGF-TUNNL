@@ -259,11 +259,11 @@
 			android:enabled="true"
 			android:exported="true" tools:ignore="ExportedReceiver">
 			<intent-filter>
-				<action android:name="com.zaneschepke.wireguardautotunnel.START_TUNNEL" />
-				<action android:name="com.zaneschepke.wireguardautotunnel.STOP_TUNNEL" />
-                <action android:name="com.zaneschepke.wireguardautotunnel.TOGGLE_TUNNEL" />
-				<action android:name="com.zaneschepke.wireguardautotunnel.START_AUTO_TUNNEL" />
-				<action android:name="com.zaneschepke.wireguardautotunnel.STOP_AUTO_TUNNEL" />
+				<action android:name="com.farhad.wgftunnel.START_TUNNEL" />
+				<action android:name="com.farhad.wgftunnel.STOP_TUNNEL" />
+                <action android:name="com.farhad.wgftunnel.TOGGLE_TUNNEL" />
+				<action android:name="com.farhad.wgftunnel.START_AUTO_TUNNEL" />
+				<action android:name="com.farhad.wgftunnel.STOP_AUTO_TUNNEL" />
 			</intent-filter>
 		</receiver>
 		<!--DownloadManager events for in-app updates. Must be exported -->

@@ -134,6 +134,7 @@ import com.zaneschepke.wireguardautotunnel.ui.screens.pin.PinLockScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.settings.SettingsScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.settings.advanced.AdvancedScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.settings.amnezia.GlobalAmneziaScreen
+import com.zaneschepke.wireguardautotunnel.ui.screens.settings.windscribe.WindscribeScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.settings.appearance.AppearanceScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.settings.appearance.details.TunnelDetailsScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.settings.appearance.display.DisplayScreen
@@ -846,6 +847,9 @@ class MainActivity : AppCompatActivity() {
                                                         WifiDetectionMethodScreen()
                                                     }
                                                     entry<Route.Settings> { SettingsScreen() }
+                                                    entry<Route.Windscribe> {
+                                                        WindscribeScreen()
+                                                    }
                                                     entry<Route.AndroidIntegrations> {
                                                         AndroidIntegrationsScreen()
                                                     }

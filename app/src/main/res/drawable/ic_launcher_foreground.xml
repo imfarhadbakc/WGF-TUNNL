@@ -1,0 +1,35 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- WGF Tunnel logo: tunnel arches + W + orange F accent (original artwork) -->
+    <group
+        android:scaleX="0.105"
+        android:scaleY="0.105"
+        android:translateX="0.24"
+        android:translateY="0.24">
+        <path
+            android:pathData="M236,812 L236,512 A276,276 0 0 1 788,512 L788,812"
+            android:strokeColor="#14C8A0"
+            android:strokeWidth="48"
+            android:fillColor="#00000000"/>
+        <path
+            android:pathData="M324,812 L324,512 A188,188 0 0 1 700,512 L700,812"
+            android:strokeColor="#2E96F6"
+            android:strokeWidth="40"
+            android:fillColor="#00000000"/>
+        <path
+            android:pathData="M352,548 L434,748 L512,584 L590,748 L672,548"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="62"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:fillColor="#00000000"/>
+        <path
+            android:pathData="M672,548 L672,452 L756,452 M672,512 L736,512"
+            android:strokeColor="#FF9628"
+            android:strokeWidth="44"
+            android:fillColor="#00000000"/>
+    </group>
+</vector>

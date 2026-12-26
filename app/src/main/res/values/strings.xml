@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">WG Tunnel</string>
+    <string name="app_name" translatable="false">WGF Tunnel</string>
     <string name="vpn_channel_id" translatable="false">VPN Channel</string>
     <string name="proxy_channel_id" translatable="false">Proxy Channel</string>
     <string name="github_url" translatable="false">https://github.com/wgtunnel/wgtunnel/issues</string>
@@ -28,7 +28,7 @@
     <string name="location_hint_background">When asked, allow location, then choose &lt;b>Allow all the time&lt;/b>.</string>
     <string name="location_hint_foreground">When asked, choose &lt;b>Allow&lt;/b>.</string>
     <string name="prominent_background_location_title">Background location</string>
-    <string name="thank_you">Thank you for using WG Tunnel!</string>
+    <string name="thank_you">Thank you for using WGF Tunnel!</string>
     <string name="trusted_ssid_value_description">Submit SSID</string>
     <string name="add_tunnels_text">Add from file or zip</string>
     <string name="add_from_qr">Add from QR code</string>
@@ -69,7 +69,7 @@
     <string name="lockdown_apply_failed">Couldn\'t apply kill switch settings, please try again</string>
     <string name="tunnel_on_wifi">Tunnel on Wi-Fi</string>
     <string name="my_email" translatable="false">support@wgtunnel.com</string>
-    <string name="email_subject">WG Tunnel Support</string>
+    <string name="email_subject">WGF Tunnel Support</string>
     <string name="email_chooser">Send an email…</string>
     <string name="docs_description">Read the docs</string>
     <string name="email_description">Send me an email</string>
@@ -438,7 +438,7 @@
     <string name="info">Info</string>
     <string name="already_donated">Already donated</string>
     <string name="already_donated_description">Disables future donation prompts</string>
-    <string name="donation_prompt_prefix">Thanks for using WG Tunnel! If you are able, please consider</string>
+    <string name="donation_prompt_prefix">Thanks for using WGF Tunnel! If you are able, please consider</string>
     <string name="donation_prompt_link">supporting the project</string>
     <string name="donation_prompt_suffix">to keep it free and improving.</string>
     <string name="desktop_prompt_message">WG Tunnel is now available on desktop!</string>
@@ -696,7 +696,7 @@
     <string name="no_logs_yet">No logs yet</string>
     <string name="logs_empty_hint">Logs appear here while local logging is on.</string>
     <string name="no_tunnels_title">No tunnels yet</string>
-    <string name="getting_started_client_hint">WG Tunnel doesn\'t provide VPN servers. Add a WireGuard config from your VPN provider or your own server.</string>
+    <string name="getting_started_client_hint">WGF Tunnel doesn\'t provide VPN servers. Add a WireGuard config from your VPN provider or your own server.</string>
     <string name="getting_started_guide">Getting started guide</string>
     <string name="metered_tunnel_desc">Mark this tunnel as metered so apps treat it like mobile data</string>
     <string name="local_proxy">Local proxy</string>
@@ -730,7 +730,7 @@
     <string name="device_lock_missing_desc">This device no longer has a screen lock, so the app opens without asking. Set a screen lock again or choose an app PIN.</string>
     <string name="lock_quick_controls">Lock quick controls</string>
     <string name="lock_quick_controls_desc">Also require unlocking for tiles, the widget, shortcuts and notification actions</string>
-    <string name="unlock_wg_tunnel">Unlock WG Tunnel</string>
+    <string name="unlock_wg_tunnel">Unlock WGF Tunnel</string>
     <string name="app_locked">WG Tunnel is locked</string>
     <string name="unlock">Unlock</string>
     <string name="app_shortcuts">App shortcuts</string>
@@ -955,4 +955,6 @@
     <string name="accent_color">Accent color</string>
     <string name="use_system_colors">Use system colors</string>
     <string name="choose_accent_color">Choose accent color</string>
+    <string name="windscribe_account">Windscribe account</string>
+    <string name="windscribe_account_desc">Log in and auto-create WireGuard tunnels</string>
 </resources>
